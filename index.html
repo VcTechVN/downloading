@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF25 ARIS PRIVATE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    width: 100%;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #222;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #ff781f;
+}
+
+.status {
+    font-size: 11px;
+    color: #999;
+    letter-spacing: 1px;
+}
+
+.container {
+    width: 86%;
+    max-width: 850px;
+    margin: auto;
+}
+
+.hero {
+    padding: 100px 0 85px;
+    text-align: center;
+}
+
+.label {
+    color: #ff781f;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    margin-bottom: 17px;
+    letter-spacing: 2px;
+}
+
+.hero h1 span {
+    color: #ff781f;
+}
+
+.hero p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.main-btn {
+    margin-top: 30px;
+    padding: 15px 35px;
+    background: #ff781f;
+    color: #080808;
+    border-radius: 3px;
+}
+
+.main-btn:hover {
+    background: #e96915;
+}
+
+.section {
+    padding: 45px 0;
+    border-top: 1px solid #222;
+}
+
+.section-title {
+    font-size: 19px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.section-title span {
+    color: #ff781f;
+}
+
+.step {
+    display: flex;
+    gap: 17px;
+    padding: 18px 0;
+    border-bottom: 1px solid #1e1e1e;
+}
+
+.number {
+    min-width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #1b1b1b;
+    color: #ff781f;
+    font-size: 12px;
+    border-radius: 3px;
+}
+
+.step h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.step p {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.link-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 11px 17px;
+    background: #171717;
+    color: #ff781f;
+    text-decoration: none;
+    font-size: 11px;
+    border: 1px solid #292929;
+    border-radius: 3px;
+}
+
+.link-btn:hover {
+    background: #222;
+}
+
+.about-text {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.team {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.member {
+    background: #111;
+    border: 1px solid #252525;
+    padding: 18px 12px;
+    border-radius: 3px;
+}
+
+.member small {
+    color: #777;
+    font-size: 10px;
+}
+
+.member h3 {
+    margin: 10px 0 5px;
+    color: #ff781f;
+    font-size: 14px;
+}
+
+.member p {
+    color: #888;
+    font-size: 11px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    border-top: 1px solid #222;
+    color: #666;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+footer span {
+    color: #ff781f;
+}
+
+/* DOWNLOAD PANEL */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.75);
+    display: none;
+    z-index: 10;
+}
+
+.overlay.active {
+    display: block;
+}
+
+.sheet {
+    position: fixed;
+    z-index: 11;
+    bottom: -100%;
+    left: 0;
+    width: 100%;
+    background: #111;
+    border-top: 1px solid #333;
+    padding: 25px 7% 35px;
+    transition: bottom .3s ease;
+}
+
+.sheet.active {
+    bottom: 0;
+}
+
+.sheet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.sheet-header h2 {
+    font-size: 17px;
+}
+
+.close-btn {
+    background: transparent;
+    color: #aaa;
+    font-size: 23px;
+}
+
+.download-list {
+    display: grid;
+    gap: 10px;
+}
+
+.download-item {
+    width: 100%;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #191919;
+    border: 1px solid #292929;
+    color: #fff;
+    text-align: left;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.download-item:hover {
+    background: #222;
+}
+
+.download-item span:last-child {
+    color: #ff781f;
+    font-size: 11px;
+}
+
+@media(max-width: 550px) {
+    .team {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 75px 0;
+    }
+
+    header {
+        padding: 20px 6%;
+    }
+
+    .container {
+        width: 88%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ARIS <span>PRIVATE</span></div>
+    <div class="status">● ONLINE</div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="label">ARIS PROJECT PRESENTS</div>
+
+    <h1>FF25 <span>ARIS</span></h1>
+
+    <p>
+        Experience the game with FF2025 ARIS PRIVATE.<br>
+        Developed with passion by our team.
+    </p>
+
+    <button class="main-btn" onclick="openSheet()">
+        DOWNLOAD GAME
+    </button>
+</section>
+
+<div class="container">
+
+<section class="section">
+    <h2 class="section-title"><span>01.</span> VERIFY UID</h2>
+
+    <p class="about-text">
+        Verify your UID before using the ARIS PRIVATE version.
+    </p>
+
+    <a class="link-btn"
+       href="https://chronoprojects.com/"
+       target="_blank"
+       rel="noopener noreferrer">
+       VERIFY UID CHRONO →
+    </a>
+</section>
+
+<section class="section">
+    <h2 class="section-title"><span>02.</span> INSTALLATION GUIDE</h2>
+
+    <div class="step">
+        <div class="number">01</div>
+        <div>
+            <h3>Download the IPA</h3>
+            <p>Choose the version you want to install from the download section.</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="number">02</div>
+        <div>
+            <h3>Install ESign</h3>
+            <p>Prepare an installation tool to install the IPA file on your device.</p>
+            <a class="link-btn" href="https://khoindvn.io.vn"
+               target="_blank" rel="noopener noreferrer">ESIGN DOWNLOAD →</a>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="number">03</div>
+        <div>
+            <h3>Import IPA</h3>
+            <p>Open ESign and import the downloaded IPA file.</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="number">04</div>
+        <div>
+            <h3>Install & Enjoy</h3>
+            <p>Complete the installation and open the game.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title"><span>03.</span> IOS CERTIFICATE</h2>
+
+    <p class="about-text">
+        Certificate installation and signing information.
+    </p>
+
+    <a class="link-btn"
+       href="https://muacert.com"
+       target="_blank"
+       rel="noopener noreferrer">
+       ESIGN CERTIFICATE →
+    </a>
+</section>
+
+<section class="section">
+    <h2 class="section-title"><span>04.</span> ABOUT ARIS PROJECT</h2>
+
+    <p class="about-text">
+        Chúng tôi tạo ra FF2025 ARIS MOD với mục đích mang lại
+        trải nghiệm chơi game và sự thích thú cho mọi người trên toàn quốc.
+        Đứng phía sau dự án là cả một đội ngũ lập trình viên.
+        Website này được lập trình bởi Tronghieu (Reseller ARIS),
+        cùng các thành viên Dev khác. Founder của chúng tôi là ARIS.
+    </p>
+
+    <div class="team">
+
+        <div class="member">
+            <small>WEBSITE DEVELOPER</small>
+            <h3>TRONGHIEU</h3>
+            <p>Reseller ARIS</p>
+        </div>
+
+        <div class="member">
+            <small>PROJECT FOUNDER</small>
+            <h3>ARIS</h3>
+            <p>Founder</p>
+        </div>
+
+        <div class="member">
+            <small>DEVELOPMENT TEAM</small>
+            <h3>ARIS DEV TEAM</h3>
+            <p>Developers</p>
+        </div>
+
+    </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+    <span>FF2025 ARIS PRIVATE</span><br>
+    BUILT BY PASSION. DEVELOPED BY A TEAM.
+</footer>
+
+<!-- DOWNLOAD PANEL -->
+
+<div class="overlay" id="overlay" onclick="closeSheet()"></div>
+
+<div class="sheet" id="sheet">
+
+    <div class="sheet-header">
+        <h2>DOWNLOAD OPTIONS</h2>
+        <button class="close-btn" onclick="closeSheet()">×</button>
+    </div>
+
+    <div class="download-list">
+
+        <a class="download-item"
+           href="https://www.mediafire.com/file/36hkdgqxyyb6v2/FF25+ARIS+PRIVATE.ipa/file?dkey=23pfswbyhau&r=1171"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span>IOS — ARIS IPA</span>
+            <span>DOWNLOAD ↗</span>
+        </a>
+
+        <button class="download-item" onclick="openAndroid()">
+            <span>ANDROID — ARIS</span>
+            <span>UNAVAILABLE ↗</span>
+        </button>
+
+        <a class="download-item"
+           href="https://www.mediafire.com/file/hwzemotsfw3e629/CHRONO_IOS_STABLE.ipa/file"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span>CHRONO — IOS</span>
+            <span>DOWNLOAD ↗</span>
+        </a>
+
+        <a class="download-item"
+           href="https://www.mediafire.com/file/7uu33kmy5apwvxn/CHRONO_ANDROID_FIX_STABLE.apk/file"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span>CHRONO — ANDROID</span>
+            <span>DOWNLOAD ↗</span>
+        </a>
+
+    </div>
+</div>
+
+<script>
+const sheet = document.getElementById("sheet");
+const overlay = document.getElementById("overlay");
+
+function openSheet() {
+    sheet.classList.add("active");
+    overlay.classList.add("active");
+}
+
+function closeSheet() {
+    sheet.classList.remove("active");
+    overlay.classList.remove("active");
+}
+
+/* ANDROID ARIS 404 PAGE - OPENS IN A NEW TAB */
+
+function openAndroid() {
+    const page = window.open("", "_blank");
+
+    if (!page) {
+        alert("Please allow pop-ups to open this page.");
+        return;
+    }
+
+    page.document.open();
+
+    page.document.write(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>404 - ARIS PRIVATE</title>
+
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                background: #080808;
+                color: white;
+                font-family: Arial, sans-serif;
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 75px;
+                color: #ff781f;
+                margin-bottom: 15px;
+            }
+
+            h2 {
+                font-size: 18px;
+                margin-bottom: 12px;
+            }
+
+            p {
+                color: #888;
+                font-size: 13px;
+                line-height: 1.8;
+            }
+
+            a {
+                display: inline-block;
+                margin-top: 25px;
+                padding: 12px 25px;
+                background: #ff781f;
+                color: #080808;
+                text-decoration: none;
+                font-size: 12px;
+                font-weight: bold;
+                border-radius: 3px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div>
+            <h1>404</h1>
+            <h2>ANDROID VERSION NOT FOUND</h2>
+            <p>
+                The ARIS PRIVATE Android version is currently unavailable.
+                <br>Please come back later.
+            </p>
+            <a href="javascript:window.close()">GO BACK</a>
+        </div>
+    </body>
+    </html>
+    `);
+
+    page.document.close();
+}
+</script>
+
+</body>
+</html>
